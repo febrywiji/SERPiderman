@@ -1,9 +1,9 @@
 # QueryIntel
-A multi-interface URL discovery and collection tool powered by search engine queries with Rust.
+A multi-interface URL discovery and collection tool powered by search engine queries with Go.
 
-QueryIntel is a search engine reconnaissance and URL discovery tool designed to collect, validate, deduplicate, and organize URLs discovered through search engine results.
+QueryIntel is a search engine reconnaissance and URL discovery tool designed to collect, validate, and organize URLs discovered through search engine queries results.
 
-Built with a focus on cybersecurity reconnaissance, research, and web asset discovery, SerpScope aims to provide a unified workflow through three interfaces:
+Built with a focus on cybersecurity reconnaissance, research, and web asset discovery, QueryIntel aims to provide a unified workflow through three interfaces:
 
 - **Google Apps Script** — Collect and organize search results directly in Google Sheets.
 - **CLI** — Run reconnaissance workflows from Linux and Windows terminals.
@@ -45,7 +45,7 @@ Built with a focus on cybersecurity reconnaissance, research, and web asset disc
 
 ## Architecture
 
-SerpScope is planned around a shared Rust core engine with multiple user interfaces.
+QueryIntel is planned around a Go engine with multiple user interfaces.
 
 ```text
                     SERPSCOPE
