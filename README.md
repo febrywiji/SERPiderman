@@ -1,9 +1,9 @@
-# QueryIntel
+# SERPiderman
 A multi-interface URL discovery and collection tool powered by search engine queries with Go.
 
-QueryIntel is a search engine reconnaissance and URL discovery tool designed to collect, validate, and organize URLs discovered through search engine queries results.
+SERPiderman is a search engine reconnaissance and URL discovery tool designed to collect, validate, and organize URLs discovered through search engine queries results.
 
-Built with a focus on cybersecurity reconnaissance, research, and web asset discovery, QueryIntel aims to provide a unified workflow through three interfaces:
+Built with a focus on cybersecurity reconnaissance, research, and web asset discovery, SERPiderman aims to provide a unified workflow through three interfaces:
 
 - **Google Apps Script** — Collect and organize search results directly in Google Sheets.
 - **CLI** — Run reconnaissance workflows from Linux and Windows terminals.
@@ -11,7 +11,7 @@ Built with a focus on cybersecurity reconnaissance, research, and web asset disc
 
 > **Project status: Early development / Planning**
 >
-> The initial Google Apps Script prototype exists. The Rust CLI and local web interface are planned and have not yet been implemented.
+> The initial Google Apps Script prototype exists. The go CLI and local web interface are planned and have not yet been implemented.
 
 ---
 
@@ -45,13 +45,13 @@ Built with a focus on cybersecurity reconnaissance, research, and web asset disc
 
 ## Architecture
 
-QueryIntel is planned around a Go engine with multiple user interfaces.
+SERPiderman is planned around a Go engine with multiple user interfaces.
 
 ```text
-                    SERPSCOPE
+                    SERPiderman
                         |
               Shared Core Engine
-                     (Rust)
+                     (go)
                         |
        +----------------+----------------+
        |                |                |
@@ -78,7 +78,7 @@ The core engine will be responsible for:
 - Data persistence
 - Export functionality
 
-Google Apps Script will remain a separate implementation because it runs in the Google Apps Script environment rather than the Rust runtime.
+Google Apps Script will remain a separate implementation because it runs in the Google Apps Script environment rather than the go runtime.
 
 ---
 
@@ -92,7 +92,7 @@ Planned setup:
 
 1. Create a Google Spreadsheet.
 2. Open **Extensions → Apps Script**.
-3. Import the SerpScope Apps Script implementation.
+3. Import the SERPiderman Apps Script implementation.
 4. Configure your SerpApi API key.
 5. Add search queries.
 6. Start collecting search results.
@@ -101,16 +101,16 @@ Planned setup:
 
 **Planned**
 
-The Rust CLI is intended to support installation through precompiled binaries and Cargo.
+The go CLI is intended to support installation through precompiled binaries and Cargo.
 
 Example of the intended workflow:
 
 ```bash
-serpscope init
-serpscope query add "site:example.com"
-serpscope collect
-serpscope status
-serpscope export --format csv
+SERPiderman init
+SERPiderman query add "site:example.com"
+SERPiderman collect
+SERPiderman status
+SERPiderman export --format csv
 ```
 
 These commands describe the planned interface and are not available yet.
@@ -119,12 +119,12 @@ These commands describe the planned interface and are not available yet.
 
 **Planned**
 
-The local web interface will run a local Rust server and provide a browser-based dashboard.
+The local web interface will run a local go server and provide a browser-based dashboard.
 
 Example:
 
 ```bash
-serpscope web
+SERPiderman web
 ```
 
 The application will then expose a local interface, for example:
@@ -149,7 +149,7 @@ Provider availability, API requirements, quotas, and pagination limitations depe
 
 ## Data Management
 
-SerpScope is designed to preserve discovery information rather than simply collecting a list of URLs.
+SERPiderman is designed to preserve discovery information rather than simply collecting a list of URLs.
 
 Each discovered URL may contain:
 
@@ -193,9 +193,9 @@ Duplicate URLs will be stored once in the inventory while retaining their discov
 - [x] Collection logging
 - [x] Automatic pagination prototype
 
-### Phase 2 — Rust Core Engine
+### Phase 2 — go Core Engine
 
-- [ ] Initialize Rust workspace
+- [ ] Initialize go workspace
 - [ ] Implement search provider abstraction
 - [ ] Implement SerpApi integration
 - [ ] Implement pagination engine
@@ -217,7 +217,7 @@ Duplicate URLs will be stored once in the inventory while retaining their discov
 
 ### Phase 4 — Local Web Interface
 
-- [ ] Local Rust web server
+- [ ] Local go web server
 - [ ] Dashboard
 - [ ] Query management UI
 - [ ] Collection progress monitoring
@@ -238,7 +238,7 @@ Duplicate URLs will be stored once in the inventory while retaining their discov
 
 ## Security and Responsible Use
 
-SerpScope is intended for legitimate research, website inventory management, and authorized security reconnaissance.
+SERPiderman is intended for legitimate research, website inventory management, and authorized security reconnaissance.
 
 Users are responsible for ensuring that their search queries and subsequent activities comply with applicable laws, provider terms, and the scope of their authorization.
 
